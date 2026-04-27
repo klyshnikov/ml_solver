@@ -1,0 +1,8 @@
+jupyter
+ipykernel
+numpy
+matplotlib
+catboost
+torch
+torchvision
+torchaudio
