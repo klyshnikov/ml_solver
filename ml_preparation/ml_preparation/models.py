@@ -1,6 +1,5 @@
 import torch.nn as nn
 
-
 class SimpleNet(nn.Module):
     def __init__(self, feautures_count, target_count, hidden_dim=128):
         super().__init__()
@@ -17,10 +16,6 @@ class SimpleNet(nn.Module):
 
 
 class ScaledModel(nn.Module):
-    """
-    Обёртка для экспорта в .pt:
-    внутри делает нормировку X и обратное преобразование Y.
-    """
     def __init__(self, model, x_scaler, y_scaler):
         super().__init__()
         self.model = model

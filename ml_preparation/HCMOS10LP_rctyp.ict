@@ -1,0 +1,884 @@
+#$Id: RCTYP.ict 218 2020-10-14 10:12:49Z smilyutin $
+#Converted from RCTYP.nxtgrd by using itf_to_ict.pl, version 4.98
+# 
+process HCMOS10_LP_7M_2.5V_RCTYP { 
+   background_dielectric_constant 1.0
+   temp_reference 25 
+
+   em_tref 105
+   em_variables w
+   em_output_wlt drawn
+   em_variables w delta_T
+   em_conductor_unit mA/um
+   em_via_area_unit mA
+   em_via_unit mA
+   
+} 
+# Well declarations 
+well NWELLC_FINAL {} 
+well PWELLC_FINAL {} 
+ 
+# Diffusion Layers 
+diffusion OD {
+   thickness    	 0.185 
+   resistivity  	 0.0001 
+} 
+  
+# Conducting Layers 
+conductor IPOLY_FINAL {
+   min_spacing  	 0.070 
+   min_width    	 0.0825 
+   height       	 0.37 
+   thickness    	 0.150 
+   resistivity  	 10.0 
+   temp_tc1     	 0.0027 
+   temp_tc2     	 0 
+   gate_forming_layer  	 true 
+} 
+  
+conductor ME1_FINAL {
+   min_spacing  	 0.120 
+   min_width    	 0.120 
+   height       	 0.84 
+   thickness    	 0.240 
+   resistivity  	  0.110 0.120 0.110 0.299 0.095 0.300 0.095 12.0 
+   width_dependent_tc 
+     temp_widths  	 0.120 0.299 0.300 12.0  
+     temp_tc1     	 0.0027 0.0027 0.0037 0.0037  
+     temp_tc2     	 0 0 0 0  
+   gate_forming_layer  	 false 
+   wire_edge_enlargement_c { 
+     wee_widths  0.12 0.349 0.35 12.0000 
+     wee_spacings 0.1200 0.1290 0.1300 0.1490 0.1500 0.1690 0.1700 0.1990 0.2000 0.2290 0.2300 0.2590 0.2600 0.2990 0.3000 0.3390 0.3400 0.3790 0.3800 0.4390 0.4400 12.0000 
+     wee_adjustments          0.0025 0.0025 0.0025 0.0025  
+      0.0025 0.0025 0.0025 0.0025  
+      0.0045 0.0045 0.0025 0.0025  
+      0.0045 0.0045 0.0025 0.0025  
+      0.0065 0.0065 0.0025 0.0025  
+      0.0065 0.0065 0.0025 0.0025  
+      0.0085 0.0085 0.0025 0.0025  
+      0.0085 0.0085 0.0025 0.0025  
+      0.0105 0.0105 0.0025 0.0025  
+      0.0105 0.0105 0.0025 0.0025  
+      0.0125 0.0125 0.0025 0.0025  
+      0.0125 0.0125 0.0025 0.0025  
+      0.0145 0.0145 0.0025 0.0025  
+      0.0145 0.0145 0.0025 0.0025  
+      0.0165 0.0165 0.0025 0.0025  
+      0.0165 0.0165 0.0025 0.0025  
+      0.0185 0.0185 0.0025 0.0025  
+      0.0185 0.0185 0.0025 0.0025  
+      0.0205 0.0205 0.0025 0.0025  
+      0.0205 0.0205 0.0025 0.0025  
+      0.0225 0.0225 0.0025 0.0025  
+      0.0225 0.0225 0.0025 0.0025  
+  } 
+   wire_edge_enlargement_r { 
+     wee_widths  0.12 0.349 0.35 12.0000 
+     wee_spacings 0.1200 0.1290 0.1300 0.1490 0.1500 0.1690 0.1700 0.1990 0.2000 0.2290 0.2300 0.2590 0.2600 0.2990 0.3000 0.3390 0.3400 0.3790 0.3800 0.4390 0.4400 12.0000 
+     wee_adjustments          0.0000 0.0000 0.0000 0.0000  
+      0.0000 0.0000 0.0000 0.0000  
+      0.0020 0.0020 0.0000 0.0000  
+      0.0020 0.0020 0.0000 0.0000  
+      0.0040 0.0040 0.0000 0.0000  
+      0.0040 0.0040 0.0000 0.0000  
+      0.0060 0.0060 0.0000 0.0000  
+      0.0060 0.0060 0.0000 0.0000  
+      0.0080 0.0080 0.0000 0.0000  
+      0.0080 0.0080 0.0000 0.0000  
+      0.0100 0.0100 0.0000 0.0000  
+      0.0100 0.0100 0.0000 0.0000  
+      0.0120 0.0120 0.0000 0.0000  
+      0.0120 0.0120 0.0000 0.0000  
+      0.0140 0.0140 0.0000 0.0000  
+      0.0140 0.0140 0.0000 0.0000  
+      0.0160 0.0160 0.0000 0.0000  
+      0.0160 0.0160 0.0000 0.0000  
+      0.0180 0.0180 0.0000 0.0000  
+      0.0180 0.0180 0.0000 0.0000  
+      0.0200 0.0200 0.0000 0.0000  
+      0.0200 0.0200 0.0000 0.0000  
+  }
+     em_model {
+      em_W_n 0.12
+      em_jmax_dc_avg_n 0.304 jmax_factor 105 1.0 110 0.697 125 0.25
+      em_jmax_dc_avg  EQU 3.036*(w-0.020) jmax_factor 105 1.0 110 0.7 125 0.25
+      em_jmax_dc_peak_n 5.0 jmax_factor 105 1.0 110 1.0 125 1.0
+      em_jmax_dc_peak EQU 16.45*(3.036*(w-0.020)) jmax_factor 105 1.0 110 0.999 125 0.9998
+      em_jmax_dc_rms_n 2.34 jmax_factor 105 1.0 110 0.9915 125 0.974 
+      em_jmax_dc_rms  EQU sqrt(93.83*(w-0.02)*((w-0.02)+0.484)) jmax_factor 105 1.0 110 0.99 125 0.947
+  }    
+} 
+ 
+conductor ME2_FINAL {
+   min_spacing  	 0.140 
+   min_width    	 0.140 
+   height       	 1.37 
+   thickness    	 0.330 
+   resistivity  	  0.072 0.140 0.072 0.299 0.072 0.300 0.072 12.0 
+   width_dependent_tc 
+     temp_widths  	 0.140 0.299 0.300 12.0  
+     temp_tc1     	 0.003 0.003 0.0037 0.0037  
+     temp_tc2     	 0 0 0 0  
+   gate_forming_layer  	 false 
+   wire_edge_enlargement_c { 
+     wee_widths  0.14 0.349 0.35 12.0000 
+     wee_spacings 0.1400 0.1590 0.1600 0.1790 0.1800 0.1990 0.2000 0.2190 0.2200 0.2390 0.2400 0.2590 0.2600 0.2890 0.2900 0.3190 0.3200 0.3590 0.3600 0.4190 0.4200 12.0000 
+     wee_adjustments          0.0063 0.0063 0.0063 0.0063  
+      0.0063 0.0063 0.0063 0.0063  
+      0.0083 0.0083 0.0063 0.0063  
+      0.0083 0.0083 0.0063 0.0063  
+      0.0103 0.0103 0.0063 0.0063  
+      0.0103 0.0103 0.0063 0.0063  
+      0.0123 0.0123 0.0063 0.0063  
+      0.0123 0.0123 0.0063 0.0063  
+      0.0143 0.0143 0.0063 0.0063  
+      0.0143 0.0143 0.0063 0.0063  
+      0.0163 0.0163 0.0063 0.0063  
+      0.0163 0.0163 0.0063 0.0063  
+      0.0183 0.0183 0.0063 0.0063  
+      0.0183 0.0183 0.0063 0.0063  
+      0.0203 0.0203 0.0063 0.0063  
+      0.0203 0.0203 0.0063 0.0063  
+      0.0222 0.0222 0.0063 0.0063  
+      0.0222 0.0222 0.0063 0.0063  
+      0.0243 0.0243 0.0063 0.0063  
+      0.0243 0.0243 0.0063 0.0063  
+      0.0263 0.0263 0.0063 0.0063  
+      0.0263 0.0263 0.0063 0.0063  
+  } 
+   wire_edge_enlargement_r { 
+     wee_widths  0.14 0.349 0.35 12.0000 
+     wee_spacings 0.1400 0.1590 0.1600 0.1790 0.1800 0.1990 0.2000 0.2190 0.2200 0.2390 0.2400 0.2590 0.2600 0.2890 0.2900 0.3190 0.3200 0.3590 0.3600 0.4190 0.4200 12.0000 
+     wee_adjustments          0.0000 0.0000 0.0000 0.0000  
+      0.0000 0.0000 0.0000 0.0000  
+      0.0020 0.0020 0.0000 0.0000  
+      0.0020 0.0020 0.0000 0.0000  
+      0.0040 0.0040 0.0000 0.0000  
+      0.0040 0.0040 0.0000 0.0000  
+      0.0060 0.0060 0.0000 0.0000  
+      0.0060 0.0060 0.0000 0.0000  
+      0.0080 0.0080 0.0000 0.0000  
+      0.0080 0.0080 0.0000 0.0000  
+      0.0100 0.0100 0.0000 0.0000  
+      0.0100 0.0100 0.0000 0.0000  
+      0.0120 0.0120 0.0000 0.0000  
+      0.0120 0.0120 0.0000 0.0000  
+      0.0140 0.0140 0.0000 0.0000  
+      0.0140 0.0140 0.0000 0.0000  
+      0.0160 0.0160 0.0000 0.0000  
+      0.0160 0.0160 0.0000 0.0000  
+      0.0180 0.0180 0.0000 0.0000  
+      0.0180 0.0180 0.0000 0.0000  
+      0.0200 0.0200 0.0000 0.0000  
+      0.0200 0.0200 0.0000 0.0000  
+  } 
+  em_model {
+     em_W_n 0.14
+     em_jmax_dc_avg_n 0.483 jmax_factor 105 1.0 110 0.698 125 0.2505
+     em_jmax_dc_avg  EQU 4.026*(w-0.020) jmax_factor 105 1.0 110 0.697 125 0.2501
+     em_jmax_dc_peak_n 3.9 jmax_factor 105 1.0 110 1.0 125 1.0
+     em_jmax_dc_peak EQU 8.07*(4.026*(w-0.020)) jmax_factor 105 1.0 110 0.999 125 0.999
+     em_jmax_dc_rms_n 1.67 jmax_factor 105 1.0 110 0.994 125 0.976
+     em_jmax_dc_rms  EQU sqrt(30.08*(w-0.02)*((w-0.02)+0.654)) jmax_factor 105 1.0 110 0.987 125 0.9478
+  }
+} 
+ 
+conductor ME3_FINAL {
+   min_spacing  	 0.140 
+   min_width    	 0.140 
+   height       	 1.99 
+   thickness    	 0.330 
+   resistivity  	  0.072 0.140 0.072 0.299 0.072 0.300 0.072 12.0 
+   width_dependent_tc 
+     temp_widths  	 0.140 0.299 0.300 12.0  
+     temp_tc1     	 0.003 0.003 0.0037 0.0037  
+     temp_tc2     	 0 0 0 0  
+   gate_forming_layer  	 false 
+   wire_edge_enlargement_c { 
+     wee_widths  0.14 0.349 0.35 12.0000 
+     wee_spacings 0.1400 0.1590 0.1600 0.1790 0.1800 0.1990 0.2000 0.2190 0.2200 0.2390 0.2400 0.2590 0.2600 0.2890 0.2900 0.3190 0.3200 0.3590 0.3600 0.4190 0.4200 12.0000 
+     wee_adjustments          0.0063 0.0063 0.0063 0.0063  
+      0.0063 0.0063 0.0063 0.0063  
+      0.0083 0.0083 0.0063 0.0063  
+      0.0083 0.0083 0.0063 0.0063  
+      0.0103 0.0103 0.0063 0.0063  
+      0.0103 0.0103 0.0063 0.0063  
+      0.0123 0.0123 0.0063 0.0063  
+      0.0123 0.0123 0.0063 0.0063  
+      0.0143 0.0143 0.0063 0.0063  
+      0.0143 0.0143 0.0063 0.0063  
+      0.0163 0.0163 0.0063 0.0063  
+      0.0163 0.0163 0.0063 0.0063  
+      0.0183 0.0183 0.0063 0.0063  
+      0.0183 0.0183 0.0063 0.0063  
+      0.0203 0.0203 0.0063 0.0063  
+      0.0203 0.0203 0.0063 0.0063  
+      0.0222 0.0222 0.0063 0.0063  
+      0.0222 0.0222 0.0063 0.0063  
+      0.0243 0.0243 0.0063 0.0063  
+      0.0243 0.0243 0.0063 0.0063  
+      0.0263 0.0263 0.0063 0.0063  
+      0.0263 0.0263 0.0063 0.0063  
+  } 
+   wire_edge_enlargement_r { 
+     wee_widths  0.14 0.349 0.35 12.0000 
+     wee_spacings 0.1400 0.1590 0.1600 0.1790 0.1800 0.1990 0.2000 0.2190 0.2200 0.2390 0.2400 0.2590 0.2600 0.2890 0.2900 0.3190 0.3200 0.3590 0.3600 0.4190 0.4200 12.0000 
+     wee_adjustments          0.0000 0.0000 0.0000 0.0000  
+      0.0000 0.0000 0.0000 0.0000  
+      0.0020 0.0020 0.0000 0.0000  
+      0.0020 0.0020 0.0000 0.0000  
+      0.0040 0.0040 0.0000 0.0000  
+      0.0040 0.0040 0.0000 0.0000  
+      0.0060 0.0060 0.0000 0.0000  
+      0.0060 0.0060 0.0000 0.0000  
+      0.0080 0.0080 0.0000 0.0000  
+      0.0080 0.0080 0.0000 0.0000  
+      0.0100 0.0100 0.0000 0.0000  
+      0.0100 0.0100 0.0000 0.0000  
+      0.0120 0.0120 0.0000 0.0000  
+      0.0120 0.0120 0.0000 0.0000  
+      0.0140 0.0140 0.0000 0.0000  
+      0.0140 0.0140 0.0000 0.0000  
+      0.0160 0.0160 0.0000 0.0000  
+      0.0160 0.0160 0.0000 0.0000  
+      0.0180 0.0180 0.0000 0.0000  
+      0.0180 0.0180 0.0000 0.0000  
+      0.0200 0.0200 0.0000 0.0000  
+      0.0200 0.0200 0.0000 0.0000  
+  } 
+  em_model {
+     em_W_n 0.14
+     em_jmax_dc_avg_n 0.483 jmax_factor 105 1.0 110 0.698 125 0.2505
+     em_jmax_dc_avg  EQU 4.026*(w-0.020) jmax_factor 105 1.0 110 0.697 125 0.2501
+     em_jmax_dc_peak_n 3.9 jmax_factor 105 1.0 110 1.0 125 1.0
+     em_jmax_dc_peak EQU 8.07*(4.026*(w-0.020)) jmax_factor 105 1.0 110 0.999 125 0.999
+     em_jmax_dc_rms_n 1.61 jmax_factor 105 1.0 110 0.994 125 0.975
+     em_jmax_dc_rms  EQU sqrt(15.77*(w-0.02)*((w-0.02)+1.248)) jmax_factor 105 1.0 110 0.986 125 0.9486
+  }
+} 
+ 
+conductor ME4_FINAL {
+   min_spacing  	 0.140 
+   min_width    	 0.140 
+   height       	 2.61 
+   thickness    	 0.330 
+   resistivity  	  0.072 0.140 0.072 0.299 0.072 0.300 0.072 12.0 
+   width_dependent_tc 
+     temp_widths  	 0.140 0.299 0.300 12.0  
+     temp_tc1     	 0.003 0.003 0.0037 0.0037  
+     temp_tc2     	 0 0 0 0  
+   gate_forming_layer  	 false 
+   wire_edge_enlargement_c { 
+     wee_widths  0.14 0.349 0.35 12.0000 
+     wee_spacings 0.1400 0.1590 0.1600 0.1790 0.1800 0.1990 0.2000 0.2190 0.2200 0.2390 0.2400 0.2590 0.2600 0.2890 0.2900 0.3190 0.3200 0.3590 0.3600 0.4190 0.4200 12.0000 
+     wee_adjustments          0.0063 0.0063 0.0063 0.0063  
+      0.0063 0.0063 0.0063 0.0063  
+      0.0083 0.0083 0.0063 0.0063  
+      0.0083 0.0083 0.0063 0.0063  
+      0.0103 0.0103 0.0063 0.0063  
+      0.0103 0.0103 0.0063 0.0063  
+      0.0123 0.0123 0.0063 0.0063  
+      0.0123 0.0123 0.0063 0.0063  
+      0.0143 0.0143 0.0063 0.0063  
+      0.0143 0.0143 0.0063 0.0063  
+      0.0163 0.0163 0.0063 0.0063  
+      0.0163 0.0163 0.0063 0.0063  
+      0.0183 0.0183 0.0063 0.0063  
+      0.0183 0.0183 0.0063 0.0063  
+      0.0203 0.0203 0.0063 0.0063  
+      0.0203 0.0203 0.0063 0.0063  
+      0.0222 0.0222 0.0063 0.0063  
+      0.0222 0.0222 0.0063 0.0063  
+      0.0243 0.0243 0.0063 0.0063  
+      0.0243 0.0243 0.0063 0.0063  
+      0.0263 0.0263 0.0063 0.0063  
+      0.0263 0.0263 0.0063 0.0063  
+  } 
+   wire_edge_enlargement_r { 
+     wee_widths  0.14 0.349 0.35 12.0000 
+     wee_spacings 0.1400 0.1590 0.1600 0.1790 0.1800 0.1990 0.2000 0.2190 0.2200 0.2390 0.2400 0.2590 0.2600 0.2890 0.2900 0.3190 0.3200 0.3590 0.3600 0.4190 0.4200 12.0000 
+     wee_adjustments          0.0000 0.0000 0.0000 0.0000  
+      0.0000 0.0000 0.0000 0.0000  
+      0.0020 0.0020 0.0000 0.0000  
+      0.0020 0.0020 0.0000 0.0000  
+      0.0040 0.0040 0.0000 0.0000  
+      0.0040 0.0040 0.0000 0.0000  
+      0.0060 0.0060 0.0000 0.0000  
+      0.0060 0.0060 0.0000 0.0000  
+      0.0080 0.0080 0.0000 0.0000  
+      0.0080 0.0080 0.0000 0.0000  
+      0.0100 0.0100 0.0000 0.0000  
+      0.0100 0.0100 0.0000 0.0000  
+      0.0120 0.0120 0.0000 0.0000  
+      0.0120 0.0120 0.0000 0.0000  
+      0.0140 0.0140 0.0000 0.0000  
+      0.0140 0.0140 0.0000 0.0000  
+      0.0160 0.0160 0.0000 0.0000  
+      0.0160 0.0160 0.0000 0.0000  
+      0.0180 0.0180 0.0000 0.0000  
+      0.0180 0.0180 0.0000 0.0000  
+      0.0200 0.0200 0.0000 0.0000  
+      0.0200 0.0200 0.0000 0.0000  
+  } 
+  em_model {
+     em_W_n 0.14
+     em_jmax_dc_avg_n 0.483 jmax_factor 105 1.0 110 0.698 125 0.2505
+     em_jmax_dc_avg  EQU 4.026*(w-0.020) jmax_factor 105 1.0 110 0.697 125 0.2501
+     em_jmax_dc_peak_n 3.9 jmax_factor 105 1.0 110 1.0 125 1.0
+     em_jmax_dc_peak EQU 8.07*(4.026*(w-0.020)) jmax_factor 105 1.0 110 0.999 125 0.999
+     em_jmax_dc_rms_n 1.59 jmax_factor 105 1.0 110 0.9937 125 0.9685
+     em_jmax_dc_rms  EQU sqrt(10.68*(w-0.02)*((w-0.02)+1.842)) jmax_factor 105 1.0 110 0.9868 125 0.9485
+  }
+} 
+ 
+conductor ME5_FINAL {
+   min_spacing  	 0.140 
+   min_width    	 0.140 
+   height       	 3.23 
+   thickness    	 0.330 
+   resistivity  	  0.072 0.140 0.072 0.299 0.072 0.300 0.072 12.0 
+   width_dependent_tc 
+     temp_widths  	 0.140 0.299 0.300 12.0  
+     temp_tc1     	 0.003 0.003 0.0037 0.0037  
+     temp_tc2     	 0 0 0 0  
+   gate_forming_layer  	 false 
+   wire_edge_enlargement_c { 
+     wee_widths  0.14 0.349 0.35 12.0000 
+     wee_spacings 0.1400 0.1590 0.1600 0.1790 0.1800 0.1990 0.2000 0.2190 0.2200 0.2390 0.2400 0.2590 0.2600 0.2890 0.2900 0.3190 0.3200 0.3590 0.3600 0.4190 0.4200 12.0000 
+     wee_adjustments          0.0063 0.0063 0.0063 0.0063  
+      0.0063 0.0063 0.0063 0.0063  
+      0.0083 0.0083 0.0063 0.0063  
+      0.0083 0.0083 0.0063 0.0063  
+      0.0103 0.0103 0.0063 0.0063  
+      0.0103 0.0103 0.0063 0.0063  
+      0.0123 0.0123 0.0063 0.0063  
+      0.0123 0.0123 0.0063 0.0063  
+      0.0143 0.0143 0.0063 0.0063  
+      0.0143 0.0143 0.0063 0.0063  
+      0.0163 0.0163 0.0063 0.0063  
+      0.0163 0.0163 0.0063 0.0063  
+      0.0183 0.0183 0.0063 0.0063  
+      0.0183 0.0183 0.0063 0.0063  
+      0.0203 0.0203 0.0063 0.0063  
+      0.0203 0.0203 0.0063 0.0063  
+      0.0222 0.0222 0.0063 0.0063  
+      0.0222 0.0222 0.0063 0.0063  
+      0.0243 0.0243 0.0063 0.0063  
+      0.0243 0.0243 0.0063 0.0063  
+      0.0263 0.0263 0.0063 0.0063  
+      0.0263 0.0263 0.0063 0.0063  
+  } 
+   wire_edge_enlargement_r { 
+     wee_widths  0.14 0.349 0.35 12.0000 
+     wee_spacings 0.1400 0.1590 0.1600 0.1790 0.1800 0.1990 0.2000 0.2190 0.2200 0.2390 0.2400 0.2590 0.2600 0.2890 0.2900 0.3190 0.3200 0.3590 0.3600 0.4190 0.4200 12.0000 
+     wee_adjustments          0.0000 0.0000 0.0000 0.0000  
+      0.0000 0.0000 0.0000 0.0000  
+      0.0020 0.0020 0.0000 0.0000  
+      0.0020 0.0020 0.0000 0.0000  
+      0.0040 0.0040 0.0000 0.0000  
+      0.0040 0.0040 0.0000 0.0000  
+      0.0060 0.0060 0.0000 0.0000  
+      0.0060 0.0060 0.0000 0.0000  
+      0.0080 0.0080 0.0000 0.0000  
+      0.0080 0.0080 0.0000 0.0000  
+      0.0100 0.0100 0.0000 0.0000  
+      0.0100 0.0100 0.0000 0.0000  
+      0.0120 0.0120 0.0000 0.0000  
+      0.0120 0.0120 0.0000 0.0000  
+      0.0140 0.0140 0.0000 0.0000  
+      0.0140 0.0140 0.0000 0.0000  
+      0.0160 0.0160 0.0000 0.0000  
+      0.0160 0.0160 0.0000 0.0000  
+      0.0180 0.0180 0.0000 0.0000  
+      0.0180 0.0180 0.0000 0.0000  
+      0.0200 0.0200 0.0000 0.0000  
+      0.0200 0.0200 0.0000 0.0000  
+  } 
+  em_model {
+     em_W_n 0.14
+     em_jmax_dc_avg_n 0.483 jmax_factor 105 1.0 110 0.698 125 0.2505
+     em_jmax_dc_avg  EQU 4.026*(w-0.020) jmax_factor 105 1.0 110 0.697 125 0.2501
+     em_jmax_dc_peak_n 3.9 jmax_factor 105 1.0 110 1.0 125 1.0
+     em_jmax_dc_peak EQU 8.07*(4.026*(w-0.020)) jmax_factor 105 1.0 110 0.999 125 0.999
+     em_jmax_dc_rms_n 1.57 jmax_factor 105 1.0 110 0.9936 125 0.9745
+     em_jmax_dc_rms  EQU sqrt(8.08*(w-0.02)*((w-0.02)+2.436)) jmax_factor 105 1.0 110 0.9864 125 0.948
+  }
+} 
+ 
+conductor ME6_FINAL {
+   min_spacing  	 0.420 
+   min_width    	 0.420 
+   height       	 4.21 
+   thickness    	 0.900 
+   resistivity  	 0.022 
+   temp_tc1     	 0.0037 
+   temp_tc2     	 0 
+   gate_forming_layer  	 false 
+   wire_edge_enlargement_c { 
+     wee_widths  0.420 
+     wee_spacings 0.420 
+     wee_adjustments          0.0075  
+  } 
+  em_model {
+     em_W_n 0.42
+     em_jmax_dc_avg_n 4.6460 jmax_factor 105 1.0 110 0.6969 125 0.2501
+     em_jmax_dc_avg  EQU 11.616*(w-0.020) jmax_factor 105 1.0 110 0.6969 125 0.25
+     em_jmax_dc_peak_n 25.2 jmax_factor 105 1.0 110 1.0 125 1.0
+     em_jmax_dc_peak EQU 5.42*(11.616*(w-0.020)) jmax_factor 105 1.0 110 1.0004 125 1.0004
+     em_jmax_dc_rms_n 4.89 jmax_factor 105 1.0 110 0.99182 125 0.9734
+     em_jmax_dc_rms  EQU sqrt(13.10*(w-0.02)*((w-0.02)+4.159)) jmax_factor 105 1.0 110 0.98625 125 0.9481
+  }
+} 
+ 
+conductor ME7_FINAL {
+   min_spacing  	 0.420 
+   min_width    	 0.420 
+   height       	 5.76 
+   thickness    	 0.900 
+   resistivity  	 0.022 
+   temp_tc1     	 0.0037 
+   temp_tc2     	 0 
+   gate_forming_layer  	 false 
+   wire_edge_enlargement_c { 
+     wee_widths  0.420 
+     wee_spacings 0.420 
+     wee_adjustments          0.0075  
+  } 
+  em_model {
+     em_W_n 0.42
+     em_jmax_dc_avg_n 4.6460 jmax_factor 105 1.0 110 0.6969 125 0.2501
+     em_jmax_dc_avg  EQU 11.616*(w-0.020) jmax_factor 105 1.0 110 0.6969 125 0.25
+     em_jmax_dc_peak_n 25.2 jmax_factor 105 1.0 110 1.0 125 1.0
+     em_jmax_dc_peak EQU 5.42*(11.616*(w-0.020)) jmax_factor 105 1.0 110 1.0004 125 1.0004
+     em_jmax_dc_rms_n 4.86 jmax_factor 105 1.0 110 0.9938 125 0.9753
+     em_jmax_dc_rms  EQU sqrt(11.68*(w-0.02)*((w-0.02)+4.664)) jmax_factor 105 1.0 110 0.98715 125 0.94777
+  }
+} 
+ 
+conductor BOTMIM_FINAL {
+   min_spacing  	 2.50 
+   min_width    	 4.50 
+   height       	 6.8 
+   thickness    	 0.190 
+   resistivity  	 0.300 
+   gate_forming_layer  	 false 
+	capacitor_only_layer_to TOPMIM_FINAL
+} 
+ 
+conductor TOPMIM_FINAL {
+   min_spacing  	 3.50 
+   min_width    	 3.50 
+   height       	 7.022 
+   thickness    	 0.190 
+   resistivity  	 0.230 
+   gate_forming_layer  	 false 
+	capacitor_only_layer_to BOTMIM_FINAL
+} 
+ 
+conductor ALUCAP_FINAL {
+   min_spacing  	 2.000 
+   min_width    	 1.000 
+   height       	 7.752 
+   thickness    	 1.200 
+   resistivity  	 0.025 
+   gate_forming_layer  	 false 
+   em_model {
+     em_W_n 3.0 
+     em_jmax_dc_avg_n 10.3 jmax_factor 105 1.0 110 1.0 125 0.73301
+     em_jmax_dc_avg EQU 3.55*(w-0.10) jmax_factor 105 1.0 110 1.0 125 0.73239
+     em_jmax_dc_rms_n 13.4 jmax_factor 105 1.0 110 1.0 125 0.9776
+     em_jmax_dc_rms EQU sqrt(7.42*(w-0.1)*((w-0.10)+5.16)) jmax_factor 110 0.9865 125 0.9474
+  }
+} 
+ 
+# dielectric Layers 
+dielectric   Base_Dielectric {
+   conformal 		   FALSE 
+   height    		   0.0000 
+   thickness 		   0.1829 
+   dielectric_constant 	   4 
+} 
+ 
+dielectric   lateral_active {
+   conformal 		   FALSE 
+   height    		   0.1829 
+   thickness 		   0.1850 
+   dielectric_constant 	   4 
+} 
+ 
+dielectric   under_poly_ox {
+   conformal 		   FALSE 
+   height    		   0.3679 
+   thickness 		   0.0021 
+   dielectric_constant 	   3.9 
+} 
+ 
+dielectric   SPACER {
+   conformal 		   TRUE 
+   expandedFrom 	   IPOLY_FINAL
+   height    		   0.3700 
+   thickness 		   0.0000 
+   topThickness 	   0.0000 
+   sideExpand 		   0.0550 
+   dielectric_constant 	   6 
+} 
+ 
+dielectric   NTD_POLY {
+   conformal 		   TRUE 
+   expandedFrom 	   SPACER
+   height    		   0.3700 
+   thickness 		   0.0300 
+   topThickness 	   0.0300 
+   sideExpand 		   0.0300 
+   dielectric_constant 	   7 
+} 
+ 
+dielectric   ILD0 {
+   conformal 		   FALSE 
+   height    		   0.4000 
+   thickness 		   0.4400 
+   dielectric_constant 	   4.2 
+} 
+  
+dielectric   recess_metal1 {
+   conformal 		   FALSE 
+   height    		   0.8400 
+   thickness 		   0.0300 
+   dielectric_constant 	   4.2 
+} 
+ 
+dielectric   barrier_metal1 {
+   conformal 		   FALSE 
+   height    		   0.8700 
+   thickness 		   0.0300 
+   dielectric_constant 	   4.9 
+} 
+ 
+dielectric   lowK_metal1 {
+   conformal 		   FALSE 
+   height    		   0.9000 
+   thickness 		   0.1800 
+   dielectric_constant 	   2.9 
+} 
+ 
+dielectric   bar_via1 {
+   conformal 		   FALSE 
+   height    		   1.0800 
+   thickness 		   0.0500 
+   dielectric_constant 	   4.9 
+} 
+ 
+dielectric   lowK_via_1 {
+   conformal 		   FALSE 
+   height    		   1.1300 
+   thickness 		   0.2400 
+   dielectric_constant 	   2.9 
+} 
+ 
+dielectric   lowK_metal2 {
+   conformal 		   FALSE 
+   height    		   1.3700 
+   thickness 		   0.3300 
+   dielectric_constant 	   2.9 
+} 
+ 
+dielectric   bar_via2 {
+   conformal 		   FALSE 
+   height    		   1.7000 
+   thickness 		   0.0500 
+   dielectric_constant 	   4.9 
+} 
+ 
+dielectric   lowK_via_2 {
+   conformal 		   FALSE 
+   height    		   1.7500 
+   thickness 		   0.2400 
+   dielectric_constant 	   2.9 
+} 
+ 
+dielectric   lowK_metal3 {
+   conformal 		   FALSE 
+   height    		   1.9900 
+   thickness 		   0.3300 
+   dielectric_constant 	   2.9 
+} 
+ 
+dielectric   bar_via3 {
+   conformal 		   FALSE 
+   height    		   2.3200 
+   thickness 		   0.0500 
+   dielectric_constant 	   4.9 
+} 
+ 
+dielectric   lowK_via_3 {
+   conformal 		   FALSE 
+   height    		   2.3700 
+   thickness 		   0.2400 
+   dielectric_constant 	   2.9 
+} 
+ 
+dielectric   lowK_metal4 {
+   conformal 		   FALSE 
+   height    		   2.6100 
+   thickness 		   0.3300 
+   dielectric_constant 	   2.9 
+} 
+ 
+dielectric   bar_via4 {
+   conformal 		   FALSE 
+   height    		   2.9400 
+   thickness 		   0.0500 
+   dielectric_constant 	   4.9 
+} 
+ 
+dielectric   lowK_via_4 {
+   conformal 		   FALSE 
+   height    		   2.9900 
+   thickness 		   0.2400 
+   dielectric_constant 	   2.9 
+} 
+ 
+dielectric   lowK_metal5 {
+   conformal 		   FALSE 
+   height    		   3.2300 
+   thickness 		   0.3300 
+   dielectric_constant 	   2.9 
+} 
+ 
+dielectric   bar_via5 {
+   conformal 		   FALSE 
+   height    		   3.5600 
+   thickness 		   0.0600 
+   dielectric_constant 	   4.9 
+} 
+ 
+dielectric   oxide_via5 {
+   conformal 		   FALSE 
+   height    		   3.6200 
+   thickness 		   0.5900 
+   dielectric_constant 	   4.2 
+} 
+ 
+dielectric   recess_metal6 {
+   conformal 		   FALSE 
+   height    		   4.2100 
+   thickness 		   0.0500 
+   dielectric_constant 	   4.2 
+} 
+ 
+dielectric   nitride_metal6 {
+   conformal 		   FALSE 
+   height    		   4.2600 
+   thickness 		   0.0600 
+   dielectric_constant 	   8.1 
+} 
+ 
+dielectric   oxide_metal6 {
+   conformal 		   FALSE 
+   height    		   4.3200 
+   thickness 		   0.7900 
+   dielectric_constant 	   4.2 
+} 
+ 
+dielectric   bar_via6 {
+   conformal 		   FALSE 
+   height    		   5.1100 
+   thickness 		   0.0600 
+   dielectric_constant 	   4.9 
+} 
+ 
+dielectric   oxide_via6 {
+   conformal 		   FALSE 
+   height    		   5.1700 
+   thickness 		   0.5900 
+   dielectric_constant 	   4.2 
+} 
+ 
+dielectric   recess_metal7 {
+   conformal 		   FALSE 
+   height    		   5.7600 
+   thickness 		   0.0500 
+   dielectric_constant 	   4.2 
+} 
+ 
+dielectric   nitride_metal7 {
+   conformal 		   FALSE 
+   height    		   5.8100 
+   thickness 		   0.0600 
+   dielectric_constant 	   8.1 
+} 
+ 
+dielectric   oxide_metal7 {
+   conformal 		   FALSE 
+   height    		   5.8700 
+   thickness 		   0.7900 
+   dielectric_constant 	   4.2 
+} 
+ 
+dielectric   nitride_CB_via {
+   conformal 		   FALSE 
+   height    		   6.6600 
+   thickness 		   0.0400 
+   dielectric_constant 	   8.1 
+} 
+ 
+dielectric   oxide_under_MIM {
+   conformal 		   FALSE 
+   height    		   6.7000 
+   thickness 		   0.1000 
+   dielectric_constant 	   4.2 
+} 
+ 
+dielectric   MIM_oxide {
+   conformal 		   FALSE 
+   height    		   6.8000 
+   thickness 		   0.2220 
+   dielectric_constant 	   4.2 
+} 
+ 
+dielectric   topmim_nitride {
+   conformal 		   FALSE 
+   height    		   7.0220 
+   thickness 		   0.2300 
+   dielectric_constant 	   4.2 
+} 
+ 
+dielectric   topmim_oxide {
+   conformal 		   FALSE 
+   height    		   7.2520 
+   thickness 		   0.5000 
+   dielectric_constant 	   4.2 
+} 
+ 
+dielectric   oxide_passiv {
+   conformal 		   TRUE 
+   expandedFrom 	   ALUCAP_FINAL
+   height    		   7.7520 
+   thickness 		   0.5000 
+   topThickness 	   0.5000 
+   sideExpand 		   0.5000 
+   dielectric_constant 	   4.2 
+} 
+ 
+dielectric   nitride_passiv {
+   conformal 		   TRUE 
+   expandedFrom 	   oxide_passiv
+   height    		   8.2520 
+   thickness 		   0.6000 
+   topThickness 	   0.6000 
+   sideExpand 		   0.6000 
+   dielectric_constant 	   8.1 
+} 
+ 
+# Connect Layers  
+via   LILSALI_FINAL {
+   bottom_layer   	 OD 
+   top_layer      	 ME1_FINAL 
+   area_resistance 18.0  0.0144
+   em_model {
+     em_vcwidth 0.12 
+     em_jmax_dc_avg 0.423 jmax_factor 105 1.0 110 0.695 125 0.25 single
+   } 
+} 
+ 
+via   LILCTP_FINAL {
+   bottom_layer   	 IPOLY_FINAL 
+   top_layer      	 ME1_FINAL 
+   area_resistance 17.0  0.0144
+   em_model {
+     em_vcwidth 0.12
+     em_jmax_dc_avg 0.423 jmax_factor 105 1.0 110 0.695 125 0.25 single
+   }
+} 
+ 
+via   VI1_FINAL {
+   bottom_layer   	 ME1_FINAL 
+   top_layer      	 ME2_FINAL 
+   area_resistance 2.2  0.0169
+   em_model {
+     em_vcwidth 0.13
+     em_jmax_dc_avg 0.483 jmax_factor 105 1.0 110 0.698 125 0.251 single
+   }
+} 
+ 
+via   VI2_FINAL {
+   bottom_layer   	 ME2_FINAL 
+   top_layer      	 ME3_FINAL 
+   area_resistance 2.2  0.0169
+   em_model {
+     em_vcwidth 0.13
+     em_jmax_dc_avg 0.483 jmax_factor 105 1.0 110 0.698 125 0.251 single
+   }
+} 
+ 
+via   VI3_FINAL {
+   bottom_layer   	 ME3_FINAL 
+   top_layer      	 ME4_FINAL 
+   area_resistance 2.2  0.0169
+   em_model {
+     em_vcwidth 0.13
+     em_jmax_dc_avg 0.483 jmax_factor 105 1.0 110 0.698 125 0.251 single
+   }
+} 
+ 
+via   VI4_FINAL {
+   bottom_layer   	 ME4_FINAL 
+   top_layer      	 ME5_FINAL 
+   area_resistance 2.2  0.0169
+   em_model {
+     em_vcwidth 0.13
+     em_jmax_dc_avg 0.483 jmax_factor 105 1.0 110 0.698 125 0.251 single
+   }
+} 
+ 
+via   VI5_FINAL {
+   bottom_layer   	 ME5_FINAL 
+   top_layer      	 ME6_FINAL 
+   area_resistance 0.7  0.1296
+   em_model {
+     em_vcwidth 0.36
+     em_jmax_dc_avg 4.646 jmax_factor 105 1.0 110 0.697 125 0.25 single
+   }
+} 
+ 
+via   VI6_FINAL {
+   bottom_layer   	 ME6_FINAL 
+   top_layer      	 ME7_FINAL 
+   area_resistance 0.7  0.1296
+   em_model {
+     em_vcwidth 0.36
+     em_jmax_dc_avg 4.646 jmax_factor 105 1.0 110 0.697 125 0.25 single
+   }
+} 
+ 
+via   CB_via_botmim {
+   bottom_layer   	 BOTMIM_FINAL 
+   top_layer      	 ALUCAP_FINAL 
+   area_resistance 0.2  1.0
+   em_model {
+     em_vcwidth 1.0
+     em_jmax_dc_avg 3.30 jmax_factor 105 1.0 110 1.0 125 0.715 single
+   }
+} 
+ 
+via   CB_via_topmim {
+   bottom_layer   	 TOPMIM_FINAL 
+   top_layer      	 ALUCAP_FINAL 
+   area_resistance 0.2  1.0
+   em_model {
+     em_vcwidth 1.0
+     em_jmax_dc_avg  3.30 jmax_factor 105 1.0 110 1.0 125 0.715 single
+   }
+} 
+ 
+via   CB_via_metal {
+   bottom_layer   	 ME7_FINAL 
+   top_layer      	 ALUCAP_FINAL 
+   area_resistance 0.2  9.0
+   em_model {
+     em_vcwidth 3.0
+     em_jmax_dc_avg  7.0  jmax_factor 105 1.0 110 1.0 125 0.714 single
+  }
+} 
+ 

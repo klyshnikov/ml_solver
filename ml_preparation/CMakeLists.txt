@@ -4,9 +4,7 @@ set(EXT_ML_PREPARATION_LIB ${EXT_ML_PREPARATION_LIB} PARENT_SCOPE)
 
 set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -gdwarf-4" )
 
-# Instruct CMake to run moc automatically when needed.
 set(CMAKE_AUTOMOC ON)
-# Instruct CMake to run uic automatically when needed.
 set(CMAKE_AUTOUIC ON)
 
 set(SOURCES

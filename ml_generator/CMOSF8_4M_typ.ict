@@ -1,0 +1,239 @@
+#$Id: CMOSF8_4M_typ.ict 187 2025-09-08 12:42:10Z 2130 $
+######################################################################### 
+# Process declaration. 
+######################################################################### 
+ 
+process "CMOSF8_4M_typ" { 
+         background_dielectric_constant 1.0 
+
+   em_tref 70
+   em_variables w
+   em_output_wlt drawn
+   em_variables w delta_T
+   em_conductor_unit mA/um
+   em_via_area_unit mA
+   em_via_unit mA
+} 
+
+
+######################################################################### 
+# Conducting layer declarations. 
+######################################################################### 
+#names of layers also has been corrected.
+
+diffusion active {
+  height               0.0
+  thickness            0.34
+  resistivity          8
+}
+
+dielectric field_diel {
+  conformal            false
+  height               0.0
+  thickness            0.370
+  dielectric_constant  4
+}
+
+
+conductor "poly" { 
+         min_spacing               0.28 
+         min_width                 0.18 
+         height                    0.37
+         thickness                 0.2
+         resistivity               8 
+         gate_forming_layer        true  
+} 
+
+conductor "metal1" { 
+         min_spacing               0.32
+         min_width                 0.32
+         height                    1.54 
+         thickness                 0.5 
+         resistivity               0.072
+         gate_forming_layer        false  
+     em_model {
+      em_W_n 0.32
+      em_jmax_dc_avg  EQU 1.87*(w-0.040) jmax_factor 70 1.0 125 0.19 142 0.128
+  }    
+} 
+
+conductor "metal2" { 
+         min_spacing               0.32 
+         min_width                 0.32
+         height                    2.74 
+         thickness                 0.5 
+         resistivity               0.072         
+         gate_forming_layer        false  
+     em_model {
+      em_W_n 0.32
+      em_jmax_dc_avg  EQU 1.87*(w-0.040) jmax_factor 70 1.0 125 0.19 142 0.128
+  }    
+} 
+
+conductor "metal3" { 
+         min_spacing               0.32
+         min_width                 0.32
+         height                    3.94
+         thickness                 0.5 
+         resistivity               0.072          
+         gate_forming_layer        false  
+     em_model {
+      em_W_n 0.32
+      em_jmax_dc_avg  EQU 1.87*(w-0.040) jmax_factor 70 1.0 125 0.19 142 0.128
+  }    
+}
+
+conductor "metal4" { 
+         min_spacing               0.32 
+         min_width                 0.32
+         height                    5.14 
+         thickness                 0.5225 
+         resistivity               0.072 
+         gate_forming_layer        false  
+     em_model {
+      em_W_n 0.32
+      em_jmax_dc_avg  EQU 1.87*(w-0.040) jmax_factor 70 1.0 125 0.19 142 0.128
+   }    
+}
+
+
+######################################################################### 
+# Dielectric and passivation layer declarations. 
+#########################################################################
+
+dielectric "IPOLY_diel" {  
+         conformal                 FALSE
+         height                    0.37 
+         thickness                 0.57
+         dielectric_constant       4.25
+}
+
+dielectric "IPOLY_diel2" {  
+         conformal                 FALSE
+         height                    0.94
+         thickness                 0.6
+         dielectric_constant       4.25
+}
+
+######################################################################### 
+# M1 level... 
+######################################################################### 
+
+dielectric "ME1_diel" {  
+         conformal                 FALSE
+         height                    1.54 
+         thickness                 0.625
+         dielectric_constant       3.4
+}
+
+dielectric "ME1_diel2" { 
+         conformal                 FALSE 
+         height                    2.165
+         thickness                 0.575 
+         dielectric_constant       4.3
+}
+
+######################################################################### 
+# M2 level... 
+######################################################################### 
+
+dielectric "ME2_diel" {  
+         conformal                 FALSE
+         height                    2.74 
+         thickness                 0.625
+         dielectric_constant       3.4 
+}
+
+dielectric "ME2_diel2" { 
+         conformal                 FALSE 
+         height                    3.365
+         thickness                 0.575 
+         dielectric_constant       4.3
+}
+
+######################################################################### 
+# M3 level... 
+#########################################################################
+
+dielectric "ME3_diel" {  
+         conformal                 FALSE
+         height                    3.94 
+         thickness                 0.625
+         dielectric_constant       3.4
+}
+
+dielectric "ME3_diel2" { 
+         conformal                 FALSE 
+         height                    4.565
+         thickness                 0.575 
+         dielectric_constant       4.3
+}
+
+######################################################################### 
+# M4 level... 
+#########################################################################
+
+dielectric "ME4_diel1" { 
+         conformal                 FALSE 
+         height                    5.14
+         thickness                0.6475 
+         dielectric_constant       4.6736
+}
+
+dielectric "ME4_diel2" { 
+         conformal                 FALSE 
+         height                    5.7875
+         thickness                 0.675
+         dielectric_constant       4.25
+}
+
+dielectric "ME4_diel3" { 
+         conformal                 FALSE 
+         height                    6.4625
+         thickness                 0.55 
+         dielectric_constant       6
+}
+
+######################################################################### 
+# Contacts and Via declarations. 
+######################################################################### 
+
+via "contact" { 
+         bottom_layer poly
+         top_layer metal1   
+         contact_resistance 4.19588
+   em_model {
+     em_vcwidth 0.24
+     em_jmax_dc_avg 0.13 jmax_factor 142 1.0 single
+   }
+}
+
+via "v1" { 
+         bottom_layer metal1 
+         top_layer metal2         
+         contact_resistance  2.5 
+   em_model {
+     em_vcwidth 0.32
+     em_jmax_dc_avg 0.22 jmax_factor 142 1.0 single
+   }
+} 
+
+via "v2" { 
+         bottom_layer metal2 
+         top_layer metal3         
+         contact_resistance  2.5 
+   em_model {
+     em_vcwidth 0.32
+     em_jmax_dc_avg 0.22 jmax_factor 142 1.0 single
+   }
+}
+
+via "v3" { 
+         bottom_layer metal3 
+         top_layer metal4         
+         contact_resistance  2.5 
+   em_model {
+     em_vcwidth 0.32
+     em_jmax_dc_avg 0.22 jmax_factor 142 1.0 single
+   }
+}

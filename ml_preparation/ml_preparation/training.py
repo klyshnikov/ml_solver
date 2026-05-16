@@ -12,6 +12,7 @@ from .config import (
     Settings,
     get_pattern_config,
     get_pattern_model_type,
+    get_txt_generation_config,
     log_header,
     log_kv,
     log_line,
@@ -74,10 +75,17 @@ def train_one_stage(
     log_kv("x_scaler mean shape", tuple(x_scaler.mean_.shape))
     log_kv("y_scaler mean shape", tuple(y_scaler.mean_.shape))
 
-    X_train_scaled = x_scaler.transform(X_train_t)
-    y_train_scaled = y_scaler.transform(y_train_t)
-    X_val_scaled = x_scaler.transform(X_val_t)
-    y_val_scaled = y_scaler.transform(y_val_t)
+    # With scaler
+    # X_train_scaled = x_scaler.transform(X_train_t)
+    # y_train_scaled = y_scaler.transform(y_train_t)
+    # X_val_scaled = x_scaler.transform(X_val_t)
+    # y_val_scaled = y_scaler.transform(y_val_t)
+
+    # Without scaler
+    X_train_scaled = X_train_t
+    y_train_scaled = y_train_t
+    X_val_scaled = X_val_t
+    y_val_scaled = y_val_t
 
     train_dataset = TensorDataset(X_train_scaled, y_train_scaled)
     effective_batch_size = min(Settings.BATCH_SIZE, len(train_dataset))
@@ -136,6 +144,7 @@ def train_one_stage(
             or (epoch + 1) % max(1, int(Settings.EPOCH_LOG_EVERY)) == 0
             or epoch == num_epochs - 1
         )
+        
         if should_log_epoch:
             mean_batch_loss = float(np.mean(batch_losses)) if batch_losses else float("nan")
             log_line(
@@ -146,14 +155,6 @@ def train_one_stage(
                 f"best_epoch={best_epoch + 1} | "
                 f"epochs_without_improvement={epochs_without_improvement}"
             )
-
-        # В ноутбуке inner early stopping был выключен. Оставляю так же.
-        # if epochs_without_improvement >= Settings.INNER_EARLY_STOP_PATIENCE:
-        #     log_line(
-        #         f"[{stage_label}] inner early stopping triggered at epoch {epoch + 1} "
-        #         f"(patience={Settings.INNER_EARLY_STOP_PATIENCE})"
-        #     )
-        #     break
 
     model.load_state_dict(best_state)
     model.eval()
@@ -195,10 +196,6 @@ def export_model_pt(model, x_scaler, y_scaler, sample_input, save_path):
 
 
 def mean_percent_error_np(y_pred, y_true, eps=1e-12):
-    """
-    Та же метрика, что и для torch-ветки, но для numpy/CatBoost:
-    mean(100 * abs(y_true - y_pred) / max(abs(y_true), eps)).
-    """
     y_pred = np.asarray(y_pred, dtype=float)
     y_true = np.asarray(y_true, dtype=float)
 
@@ -216,15 +213,6 @@ def train_one_stage_catboost(
     y_val,
     stage_number=None,
 ):
-    """
-    CatBoost-ветка обучения.
-
-    Она выбирается, если у паттерна указано:
-        PATTERN_CONFIG[...]["model_type"] = "catboost"
-
-    По умолчанию у всех паттернов стоит "torch".
-    Для multi-target regression используется MultiRMSE.
-    """
     stage_label = f"stage {stage_number}" if stage_number is not None else "stage"
 
     log_subheader(f"ОБУЧЕНИЕ CATBOOST {stage_label.upper()}")
@@ -295,12 +283,6 @@ def train_one_stage_catboost(
 
 
 def export_model_catboost(model, save_path):
-    """
-    Сохраняет CatBoost-модель в .cbm.
-
-    Важно: .cbm не загружается через LibTorch. Для C++ inference понадобится отдельная
-    CatBoost inference-ветка.
-    """
     save_path = str(save_path)
     Path(save_path).parent.mkdir(parents=True, exist_ok=True)
     model.save_model(save_path)
@@ -342,8 +324,7 @@ def describe_current_setup(pattern_type=None, metal_layer_number=None):
     log_kv("Device", Settings.DEVICE)
     log_kv("Random seed", Settings.RANDOM_SEED)
     if Settings.TXT_MODE == "generate":
-        effective_txt_kwargs = copy.deepcopy(Settings.TXT_GENERATION_DEFAULTS)
-        effective_txt_kwargs.update(Settings.TXT_GENERATION_OVERRIDES)
+        effective_txt_kwargs = get_txt_generation_config(pattern_type=pattern_type)
         log_kv("TXT generation kwargs", effective_txt_kwargs)
     if Settings.CAPS_MODE == "generate_cpp":
         log_kv("CPP solver bin", Settings.CPP_SOLVER_BIN)
@@ -359,23 +340,13 @@ def train_model(
     caps_mode=None,
     txt_generation_kwargs=None,
 ):
-    """
-    Логика обучения:
-    - train на первых k батчах;
-    - val на (k+1)-м батче;
-    - затем добавляем следующий батч и продолжаем обучение.
-
-    Если аргументы не переданы, используются значения из Settings.
-    """
     metal_layer_number = Settings.DEFAULT_METAL_LAYER_NUMBER if metal_layer_number is None else metal_layer_number
     pattern_type = Settings.DEFAULT_PATTERN_TYPE if pattern_type is None else pattern_type
     txt_mode = Settings.TXT_MODE if txt_mode is None else txt_mode
     caps_mode = Settings.CAPS_MODE if caps_mode is None else caps_mode
     model_folder = Settings.MODELS_FOLDER if model_folder is None else model_folder
 
-    if txt_generation_kwargs is None:
-        txt_generation_kwargs = copy.deepcopy(Settings.TXT_GENERATION_OVERRIDES)
-    else:
+    if txt_generation_kwargs is not None:
         txt_generation_kwargs = copy.deepcopy(txt_generation_kwargs)
 
     set_global_seed(Settings.RANDOM_SEED)
@@ -405,10 +376,9 @@ def train_model(
     log_kv("effective model type", model_type)
     log_kv("effective txt folder", txt_folder)
     log_kv("effective caps folder", str(get_caps_dir(metal_layer_number, pattern_type)))
+    log_kv("effective txt generation config", get_txt_generation_config(pattern_type, txt_generation_kwargs))
     if txt_generation_kwargs:
-        log_kv("effective txt generation overrides", txt_generation_kwargs)
-    else:
-        log_kv("effective txt generation overrides", "{}")
+        log_kv("additional txt generation overrides", txt_generation_kwargs)
 
     txt_paths, txt_were_generated = prepare_txt_batches(
         pattern_type=pattern_type,

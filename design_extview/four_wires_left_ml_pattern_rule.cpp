@@ -9,7 +9,7 @@ bool FourWiresLeftMlPatternRule::canHandle(const PatternContext& ctx) const
 {
     // 3-wire lateral паттерн: aggressor по середине между двумя ближайшими
     // соседями на том же слое, без вертикальных и дальних боковых соседей.
-    if (hasAnyTopOrBottom(ctx.descr) || hasFarLateral(ctx.descr))
+    if (hasAnyTopOrBottom(ctx.descr))
         return false;
 
     if (!hasNearLeft(ctx.descr) || !hasNearRight(ctx.descr) || !has_feature(ctx.descr, LEFTLEFT))

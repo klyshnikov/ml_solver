@@ -1,7 +1,5 @@
 # ml_preparation as Python files
 
-Это разложенная по файлам версия ноутбука обучения моделей.
-
 ## Установка окружения
 
 ```bash
@@ -37,24 +35,6 @@ avaliable_patterns = [PatternType.Pattern2WireRight, PatternType.Pattern3Wire]
 prepareModels(avaliable_patterns)
 ```
 
-Эти строки лежат в `run_training.py`.
-
-## Где что лежит
-
-```text
-run_training.py                  # файл, который ты обычно запускаешь и редактируешь
-ml_preparation/
-  config.py                      # PatternType, Settings, PATTERN_CONFIG, логи
-  prepare.py                     # prepareModels(...) и настройки батчей по паттернам
-  training.py                    # train_model(...), torch/catboost обучение, экспорт моделей
-  data.py                        # txt/caps, вызов C++ solver, загрузка X/Y
-  generator.py                   # генерация txt батчей
-  models.py                      # SimpleNet и ScaledModel
-  scalers.py                     # StandardScalerTorch
-  stop_criteria.py               # критерии остановки
-  utils.py                       # мелкие утилиты
-```
-
 ## CatBoost
 
 CatBoost установлен и импортируется наравне с остальными зависимостями.  
@@ -63,11 +43,3 @@ CatBoost установлен и импортируется наравне с о
 ```python
 "model_type": "torch"
 ```
-
-Чтобы включить CatBoost для одного паттерна, можно в `run_training.py` добавить:
-
-```python
-PATTERN_CONFIG[PatternType.Pattern3Wire]["model_type"] = "catboost"
-```
-
-Тогда модель сохранится как `.cbm`, а не `.pt`. Текущий C++ inference через LibTorch ожидает `.pt`, поэтому для production-инференса CatBoost потребует отдельную C++-ветку.

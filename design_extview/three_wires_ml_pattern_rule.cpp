@@ -1,9 +1,35 @@
 #include "three_wires_ml_pattern_rule.h"
 
 #include "ml_solver/solver.h"
+#include "ml_generator/generator.cpp"
 #include "pattern_topology.h"
 
+#include <QStringList>
+
 namespace patterns {
+
+void ThreeWiresMlPatternRule::computeCapsBEMThreeWire(const::process* processDescr, int matal_layer, const drawn_conductor_piece2d& agressor, const drawn_conductor_piece2d& left, const drawn_conductor_piece2d& right) const
+{
+    std::ofstream mlSolverLogStream(mlSolverLogFile, std::ios::app);
+    mlSolverLogStream << " But BEM output ";
+
+    auto wLeft = left.width;
+    auto wRight = right.width;
+    auto wAgressor = agressor.width;
+    auto sLeft = agressor.left() - left.right();
+    auto sRight = right.left() - agressor.right();
+
+    mlSolverLogStream << "(input params for getCapsFromValuesThreeWire: " << wAgressor << " " << wLeft << " " << wRight << " " << sLeft << " " << sRight << " " << matal_layer << " " ") ";
+
+    std::map<std::pair<int,int>, double> ntl;
+
+    getCapsFromValuesThreeWire(processDescr, matal_layer, wAgressor, wLeft, wRight, sLeft, sRight, ntl, true);
+
+    mlSolverLogStream << ntl[{1, 2}] + ntl[{1, 3}] - ntl[{0, 1}] << "\t" << ntl[{1, 2}] << "\t" << ntl[{1, 3}] << "\t" << ntl[{0, 1}] << "\t";
+    mlSolverLogStream << std :: endl;
+
+    mlSolverLogStream.close();
+}
 
 bool ThreeWiresMlPatternRule::canHandle(const PatternContext& ctx) const
 {
@@ -51,8 +77,57 @@ bool ThreeWiresMlPatternRule::compute(const PatternContext& ctx, PatternResult& 
     }
 
     auto answer = ComputeCapsThreeWires(aggressor, leftVictim, rightVictim, result.capacitances);
+    //computeCapsBEMThreeWire(ctx.prc, aggressor.metal_num, aggressor, leftVictim, rightVictim);
+    //computeCapsTrue(ctx);
 
     return answer;
+}
+
+void ThreeWiresMlPatternRule::printBemCapString(const BemFieldSolver2d& bemFieldSolver, std :: ostream& os, int agr_net) const
+{
+    std::cout << "printBemCapString \n";
+    if(!bemFieldSolver.result_caps.empty())
+    {
+        size_t NN = bemFieldSolver.net_numbers.size();
+        for(size_t q(0); q < NN; q++)
+        {
+            int net_num_first = bemFieldSolver.net_numbers[q];
+            if(agr_net >= 0 && net_num_first != agr_net)
+                continue;
+            for(size_t l(0); l < NN; l++)
+            {
+                int net_num_second = bemFieldSolver.net_numbers[l];
+                os << bemFieldSolver.result_caps[q * (NN + 1) + l]  << "\t ";
+            }
+
+            os << bemFieldSolver.result_caps[q * (NN + 1) + NN];
+        }
+    }
+    return;
+}
+
+void ThreeWiresMlPatternRule::computeCapsTrue(const PatternContext& ctx) const
+{
+    std::ofstream mlSolverLogStream(mlSolverLogFile, std::ios::app);
+    mlSolverLogStream << "  Real caps: ";
+
+    BemFieldSolver2d bem;
+    std::map<std::pair<int,int>, double> ntl;
+    const double tolerance = 0.05;
+
+    //считаем
+    if (!bem.BEM2DExtractor(ctx.cc2d, ctx.prc, ctx.cc2d.get_agressor_net_num(), ntl, tolerance)) {
+        return;
+    }
+
+    for (auto const& [key, value] : ntl) {
+        mlSolverLogStream << ntl[key] << "\t";
+    }
+
+    //mlSolverLogStream << ntl[{1, 2}] + ntl[{1, 3}] - ntl[{0, 1}] << "\t" << ntl[{1, 2}] << "\t" << ntl[{1, 3}] << "\t" << ntl[{0, 1}] << "\t";
+    mlSolverLogStream << std :: endl;
+
+    mlSolverLogStream.close();
 }
 
 }

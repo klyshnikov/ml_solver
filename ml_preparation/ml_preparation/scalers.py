@@ -1,6 +1,5 @@
 import torch
 
-
 class MinMaxScalerTorch:
     def __init__(self, eps=1e-12):
         self.eps = eps
@@ -16,11 +15,6 @@ class MinMaxScalerTorch:
 
 
 class StandardScalerTorch:
-    """
-    Аналог sklearn StandardScaler для torch.Tensor.
-    Fit только на train, потом transform на train/val/test.
-    Нормирует ПО СТОЛБЦАМ: (x - mean) / std.
-    """
     def __init__(self, eps: float = 1e-12, with_mean: bool = True, with_std: bool = True):
         self.eps = eps
         self.with_mean = with_mean

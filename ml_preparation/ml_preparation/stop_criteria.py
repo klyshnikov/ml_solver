@@ -10,12 +10,6 @@ def is_model_educated(
     gap_tol_pct=None,
     change_tol_pct=None,
 ):
-    """
-    Критерий остановки МЕЖДУ итерациями добавления батчей.
-
-    Сейчас, как и в твоём ноутбуке, он отключён и всегда возвращает False.
-    Если захочешь включить автоматическую остановку, убери первый return False.
-    """
     return False
 
     window = Settings.OUTER_STOP_WINDOW if window is None else int(window)
@@ -36,10 +30,6 @@ def is_model_educated(
 
 
 def is_caps_limit_reached(pattern_type, generated_caps_count):
-    """
-    Критерий остановки по бюджету генерации .caps.
-    Лимит задаётся отдельно для каждого паттерна в PATTERN_CONFIG.
-    """
     cfg = get_pattern_config(pattern_type)
     max_caps_files = cfg.get("max_caps_files_per_model", None)
 

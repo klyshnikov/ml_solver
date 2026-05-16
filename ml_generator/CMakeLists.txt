@@ -12,7 +12,7 @@ find_package(Qt${QT_VERSION_MAJOR} REQUIRED COMPONENTS Core)
 find_package(pugixml REQUIRED)
 
 set(SOURCES
-    main.cpp
+    generator.cpp
 )
 
 include_directories(
@@ -22,7 +22,8 @@ include_directories(
 
 link_directories(${EXT_LIB_DIR})
 
-add_library(${EXT_ML_GENERATOR_LIB} STATIC ${SOURCES})
+add_library(${EXT_ML_GENERATOR_LIB} STATIC ${SOURCES}
+    main.cpp)
 
 target_link_libraries(${EXT_ML_GENERATOR_LIB}
     PUBLIC

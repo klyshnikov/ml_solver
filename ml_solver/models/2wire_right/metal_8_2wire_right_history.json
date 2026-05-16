@@ -1,0 +1,157 @@
+{
+  "metal_layer_number": 8,
+  "pattern_type": "2wire_right",
+  "model_type": "torch",
+  "txt_mode": "generate",
+  "txt_folder": "batches/metal_8/2wire_right",
+  "txt_were_generated": true,
+  "caps_mode": "generate_cpp",
+  "caps_folder": "caps/metal_8/2wire_right",
+  "caps_limit_mode": "generated",
+  "max_caps_files_per_model": null,
+  "generated_caps_total": 6,
+  "best_stage": 5,
+  "best_val_metric_pct": 0.6936766505241394,
+  "stop_reason": null,
+  "train_loss_history": [
+    0.554538369178772,
+    0.6444488167762756,
+    0.11312314122915268,
+    3.302020311355591,
+    0.581641435623169
+  ],
+  "val_loss_history": [
+    6.453616142272949,
+    3.121807336807251,
+    1.2977207899093628,
+    0.8062714338302612,
+    0.6936766505241394
+  ],
+  "stage_history": [
+    {
+      "stage": 1,
+      "train_batches": [
+        "batch_001.txt"
+      ],
+      "val_batch": "batch_002.txt",
+      "train_caps": [
+        "batch_001.caps"
+      ],
+      "val_caps": [
+        "batch_002.caps"
+      ],
+      "generated_caps_this_stage": 2,
+      "generated_caps_total": 2,
+      "model_type": "torch",
+      "best_epoch": 2000,
+      "epochs_ran": 2000,
+      "best_val_scaled_loss": 0.001641332870349288,
+      "train_metric_pct": 0.554538369178772,
+      "val_metric_pct": 6.453616142272949
+    },
+    {
+      "stage": 2,
+      "train_batches": [
+        "batch_001.txt",
+        "batch_002.txt"
+      ],
+      "val_batch": "batch_003.txt",
+      "train_caps": [
+        "batch_001.caps",
+        "batch_002.caps"
+      ],
+      "val_caps": [
+        "batch_003.caps"
+      ],
+      "generated_caps_this_stage": 1,
+      "generated_caps_total": 3,
+      "model_type": "torch",
+      "best_epoch": 2000,
+      "epochs_ran": 2000,
+      "best_val_scaled_loss": 0.007642409298568964,
+      "train_metric_pct": 0.6444488167762756,
+      "val_metric_pct": 3.121807336807251
+    },
+    {
+      "stage": 3,
+      "train_batches": [
+        "batch_001.txt",
+        "batch_002.txt",
+        "batch_003.txt"
+      ],
+      "val_batch": "batch_004.txt",
+      "train_caps": [
+        "batch_001.caps",
+        "batch_002.caps",
+        "batch_003.caps"
+      ],
+      "val_caps": [
+        "batch_004.caps"
+      ],
+      "generated_caps_this_stage": 1,
+      "generated_caps_total": 4,
+      "model_type": "torch",
+      "best_epoch": 1953,
+      "epochs_ran": 2000,
+      "best_val_scaled_loss": 0.00011611031368374825,
+      "train_metric_pct": 0.11312314122915268,
+      "val_metric_pct": 1.2977207899093628
+    },
+    {
+      "stage": 4,
+      "train_batches": [
+        "batch_001.txt",
+        "batch_002.txt",
+        "batch_003.txt",
+        "batch_004.txt"
+      ],
+      "val_batch": "batch_005.txt",
+      "train_caps": [
+        "batch_001.caps",
+        "batch_002.caps",
+        "batch_003.caps",
+        "batch_004.caps"
+      ],
+      "val_caps": [
+        "batch_005.caps"
+      ],
+      "generated_caps_this_stage": 1,
+      "generated_caps_total": 5,
+      "model_type": "torch",
+      "best_epoch": 1941,
+      "epochs_ran": 2000,
+      "best_val_scaled_loss": 2.38326501857955e-05,
+      "train_metric_pct": 3.302020311355591,
+      "val_metric_pct": 0.8062714338302612
+    },
+    {
+      "stage": 5,
+      "train_batches": [
+        "batch_001.txt",
+        "batch_002.txt",
+        "batch_003.txt",
+        "batch_004.txt",
+        "batch_005.txt"
+      ],
+      "val_batch": "batch_006.txt",
+      "train_caps": [
+        "batch_001.caps",
+        "batch_002.caps",
+        "batch_003.caps",
+        "batch_004.caps",
+        "batch_005.caps"
+      ],
+      "val_caps": [
+        "batch_006.caps"
+      ],
+      "generated_caps_this_stage": 1,
+      "generated_caps_total": 6,
+      "model_type": "torch",
+      "best_epoch": 1807,
+      "epochs_ran": 2000,
+      "best_val_scaled_loss": 6.959881375223631e-06,
+      "train_metric_pct": 0.581641435623169,
+      "val_metric_pct": 0.6936766505241394
+    }
+  ]
+}

@@ -1,4 +1,3 @@
-import copy
 import subprocess
 from pathlib import Path
 
@@ -8,6 +7,7 @@ from .config import (
     PatternType,
     Settings,
     get_pattern_config,
+    get_txt_generation_config,
     log_kv,
     log_line,
     log_list_preview,
@@ -37,16 +37,6 @@ def clear_txt_batches(txt_folder, pattern=None):
 
 
 def prepare_txt_batches(pattern_type, metal_layer_number, txt_folder=None, txt_mode=None, generation_kwargs=None):
-    """
-    Подготовка .txt батчей перед обучением.
-
-    Режимы:
-    1) precomputed -> .txt уже лежат в txt_folder;
-    2) generate    -> генерируем .txt заново через generate_and_save(...).
-
-    Возвращает:
-        txt_paths, were_generated_now
-    """
     txt_folder = get_txt_dir(metal_layer_number, pattern_type) if txt_folder is None else txt_folder
     txt_mode = Settings.TXT_MODE if txt_mode is None else txt_mode
 
@@ -77,9 +67,10 @@ def prepare_txt_batches(pattern_type, metal_layer_number, txt_folder=None, txt_m
             clear_txt_batches(txt_folder)
 
         cfg = get_pattern_config(pattern_type)
-        gen_kwargs = copy.deepcopy(Settings.TXT_GENERATION_DEFAULTS)
-        if generation_kwargs is not None:
-            gen_kwargs.update(generation_kwargs)
+        gen_kwargs = get_txt_generation_config(
+            pattern_type=pattern_type,
+            extra_overrides=generation_kwargs,
+        )
 
         gen_kwargs["out_dir"] = txt_folder
         gen_kwargs["d"] = cfg["generator_d"]
@@ -115,12 +106,47 @@ def build_caps_path(txt_path, metal_layer_number, pattern_type):
     return get_caps_dir(metal_layer_number, pattern_type) / f"{txt_path.stem}.caps"
 
 
+def _load_matrix_with_expected_columns(path, expected_columns, *, kind):
+    path = Path(path)
+    expected_columns = tuple(int(x) for x in expected_columns)
+    arr = np.loadtxt(path, dtype=np.float32)
+    arr = np.asarray(arr, dtype=np.float32)
+
+    if arr.size == 0:
+        raise ValueError(f"{kind} file is empty: {path}")
+
+    if arr.ndim == 0:
+        if 1 in expected_columns:
+            return arr.reshape(1, 1)
+        raise ValueError(
+            f"{path} contains a single scalar, but expected columns are {expected_columns}"
+        )
+
+    if arr.ndim == 1:
+        if expected_columns == (1,):
+            return arr.reshape(-1, 1)
+
+        for cols in expected_columns:
+            if arr.size == cols:
+                return arr.reshape(1, cols)
+
+        expected_text = " or ".join(str(x) for x in expected_columns)
+        raise ValueError(
+            f"{path} has ambiguous 1D data with {arr.size} values; "
+            f"expected {expected_text} columns"
+        )
+
+    if arr.ndim != 2:
+        raise ValueError(f"{path} has unsupported shape {arr.shape}; expected a 2D table")
+
+    if arr.shape[1] not in expected_columns:
+        expected_text = " or ".join(str(x) for x in expected_columns)
+        raise ValueError(f"{path} has {arr.shape[1]} columns, expected {expected_text}")
+
+    return arr
+
+
 def create_demo_caps_from_txt(txt_path, pattern_type, caps_path=None):
-    """
-    Заглушка вместо реального C++ solver.
-    На вход: .txt с признаками.
-    На выход: .caps только с таргетами.
-    """
     cfg = get_pattern_config(pattern_type)
     features_count = cfg["features_count"]
     target_count = cfg["target_count"]
@@ -129,9 +155,11 @@ def create_demo_caps_from_txt(txt_path, pattern_type, caps_path=None):
     caps_path = Path(caps_path) if caps_path is not None else Path(Settings.CAPS_FOLDER) / f"{txt_path.stem}.caps"
     ensure_dir(caps_path.parent)
 
-    X = np.loadtxt(txt_path, dtype=np.float32)
-    if X.ndim == 1:
-        X = X.reshape(1, -1)
+    X = _load_matrix_with_expected_columns(
+        txt_path,
+        (features_count,),
+        kind="txt",
+    )
 
     if X.shape[1] != features_count:
         raise ValueError(
@@ -169,10 +197,6 @@ def create_demo_caps_from_txt(txt_path, pattern_type, caps_path=None):
 
 
 def build_cpp_solver_command(txt_path, caps_path, pattern_type, metal_layer_number):
-    """
-    Универсальная команда для внешнего solver-а, если хочешь использовать Settings.CPP_SOLVER_BIN.
-    Текущий run_cpp_solver ниже оставлен под твой ml_generator.
-    """
     if not Settings.CPP_SOLVER_BIN:
         raise ValueError(
             "For CAPS_MODE='generate_cpp' set Settings.CPP_SOLVER_BIN "
@@ -195,11 +219,6 @@ def build_cpp_solver_command(txt_path, caps_path, pattern_type, metal_layer_numb
 
 
 def run_cpp_solver(txt_path, pattern_type, metal_layer_number, caps_path=None):
-    """
-    Реальный вызов внешнего C++ solver для перевода txt -> caps.
-    Если caps_path не передан, строим путь автоматически:
-        caps/metal_<N>/<pattern_name>/batch_001.caps
-    """
     txt_path = Path(txt_path)
 
     if pattern_type == PatternType.Pattern1Wire:
@@ -273,15 +292,6 @@ def caps_mode_generates_files(caps_mode):
 
 
 def getCaps(txt_path, pattern_type, metal_layer_number, caps_mode=None):
-    """
-    Режимы:
-    1) precomputed   -> .caps уже лежит на диске;
-    2) generate_stub -> .caps получаем из .txt через Python-заглушку;
-    3) generate_cpp  -> .caps получаем из .txt через внешний C++ solver.
-
-    Возвращает:
-        caps_path, was_generated_now
-    """
     caps_mode = Settings.CAPS_MODE if caps_mode is None else caps_mode
 
     txt_path = Path(txt_path)
@@ -331,13 +341,17 @@ def load_batch_XY(txt_path, caps_path, pattern_type):
     features_count = cfg["features_count"]
     target_count = cfg["target_count"]
 
-    X = np.loadtxt(txt_path, dtype=np.float32)
-    if X.ndim == 1:
-        X = X.reshape(1, -1)
+    X = _load_matrix_with_expected_columns(
+        txt_path,
+        (features_count,),
+        kind="txt",
+    )
 
-    C = np.loadtxt(caps_path, dtype=np.float32)
-    if C.ndim == 1:
-        C = C.reshape(1, -1)
+    C = _load_matrix_with_expected_columns(
+        caps_path,
+        (target_count, features_count + target_count),
+        kind="caps",
+    )
 
     if X.shape[1] != features_count:
         raise ValueError(f"{txt_path} has {X.shape[1]} feature columns, expected {features_count}")

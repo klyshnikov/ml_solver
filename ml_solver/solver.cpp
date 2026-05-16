@@ -4,6 +4,11 @@
 #include "log/log.h"
 #include "solver.h"
 
+#include "techprocess_reader/ictfile_reader.h"
+#include "pattern2d/conductorconf2d.h"
+#include "techprocess_description/process_description.h"
+#include "fieldsolver2d/fieldsolver2d.h"
+
 std::optional<torch::jit::script::Module> getTorchSerializedModel(const std::string& pathToModel)
 {
     static std::map<std::string, torch::jit::script::Module> modelByPath;
@@ -67,7 +72,7 @@ std::optional<std::vector<double>> predictFromModel(
 bool ComputeCapsThreeWires(const drawn_conductor_piece2d& agressor,
                            const drawn_conductor_piece2d& left,
                            const drawn_conductor_piece2d& right,
-                           std::map<std::pair<int,int>, double> capacitances)
+                           std::map<std::pair<int,int>, double>& capacitances)
 {
     std::ofstream mlSolverLogFileStream(mlSolverLogFile, std::ios::app);
 
@@ -115,7 +120,7 @@ bool ComputeCapsThreeWires(const drawn_conductor_piece2d& agressor,
 }
 
 bool ComputeCapsOneWire(const drawn_conductor_piece2d& agressor,
-                           std::map<std::pair<int,int>, double> capacitances)
+                           std::map<std::pair<int,int>, double>& capacitances)
 {
     std::ofstream mlSolverLogFileStream(mlSolverLogFile, std::ios::app);
 
@@ -153,7 +158,7 @@ bool ComputeCapsOneWire(const drawn_conductor_piece2d& agressor,
 
 bool ComputeCapsTwoWiresLeft(const drawn_conductor_piece2d& agressor,
                              const drawn_conductor_piece2d& left,
-                             std::map<std::pair<int,int>, double> capacitances)
+                             std::map<std::pair<int,int>, double>& capacitances)
 {
     std::ofstream mlSolverLogFileStream(mlSolverLogFile, std::ios::app);
 
@@ -243,7 +248,7 @@ bool ComputeCapsFourWiresLeft(const drawn_conductor_piece2d& agressor,
                            const drawn_conductor_piece2d& mostLeft,
                            const drawn_conductor_piece2d& left,
                            const drawn_conductor_piece2d& right,
-                           std::map<std::pair<int,int>, double> capacitances)
+                           std::map<std::pair<int,int>, double>& capacitances)
 {
     std::ofstream mlSolverLogFileStream(mlSolverLogFile, std::ios::app);
 
@@ -298,7 +303,7 @@ bool ComputeCapsFourWiresRight(const drawn_conductor_piece2d& agressor,
                               const drawn_conductor_piece2d& left,
                               const drawn_conductor_piece2d& right,
                               const drawn_conductor_piece2d& mostRight,
-                              std::map<std::pair<int,int>, double> capacitances)
+                              std::map<std::pair<int,int>, double>& capacitances)
 {
     std::ofstream mlSolverLogFileStream(mlSolverLogFile, std::ios::app);
 
@@ -347,4 +352,87 @@ bool ComputeCapsFourWiresRight(const drawn_conductor_piece2d& agressor,
     // Теперь посчитаем бемом тоже самое и проверим.
 
     return true;
+}
+
+std::ostream& printBemCapString(const BemFieldSolver2d& bemFieldSolver, std :: ostream& os, int agr_net)
+{
+    // const double tolerance = 0.05;
+
+    // if (bem.BEM2DExtractor(ctx.cc2d, ctx.prc,
+    //                        ctx.cc2d.get_agressor_net_num(),
+    //                        ntl, tolerance)) {
+    //     result.capacitances = std::move(ntl);
+    //     return true;
+    // }
+
+    if(!bemFieldSolver.result_caps.empty())
+    {
+        size_t NN = bemFieldSolver.net_numbers.size();
+        for(size_t q(0); q < NN; q++)
+        {
+            int net_num_first = bemFieldSolver.net_numbers[q];
+            if(agr_net >= 0 && net_num_first != agr_net)
+                continue;
+            for(size_t l(0); l < NN; l++)
+            {
+                int net_num_second = bemFieldSolver.net_numbers[l];
+                os << bemFieldSolver.result_caps[q * (NN + 1) + l]  << "\t ";
+            }
+
+            os << bemFieldSolver.result_caps[q * (NN + 1) + NN];
+        }
+    }
+    return os;
+}
+
+void GetCapsFromBEMOneWire(double w1, process* processDescr, int matal_layer, std :: ofstream ofs)
+{
+    if(processDescr)
+    {
+        int ln = matal_layer;
+        const conductor_layer * cl = processDescr->get_conductor(ln);
+
+        ConductorConf2D cc2d;
+        // центральный
+        drawn_conductor_piece2d central;
+        central.metal_num = ln;
+        central.width = w1;
+        central.pos = 0;
+        central.net_number = 1;
+        cc2d.add_drawn_conductor_piece(central);
+
+        // настройки
+        cc2d.set_agressor_net_num(1);
+        cc2d.set_horizontal2verticalfactor(1.2);
+        cc2d.set_ground_plane_metnum(-1);
+        cc2d.set_top_plane_metnum(-1);
+
+        cc2d.sort_conductors();
+
+        real_interfaces_conf* real_conf = new real_interfaces_conf(processDescr, cc2d);
+
+        if(real_conf)
+        {
+            BemFieldSolver2d bem2d;
+            bem2d.set_dielectric_split(0.0);
+            bem2d.set_acc_factor(1.0);
+            bem2d.ProcessSegments(*real_conf);
+            bem2d.FindDomains(*real_conf);
+            bem2d.CreateMesh(*real_conf);
+
+            if(bem2d.get_num_conductors())
+            {
+                bem2d.FillMatrix();
+                bem2d.ComputeCaps();
+                printBemCapString(bem2d, ofs, cc2d.get_agressor_net_num());
+            }
+        }
+
+        delete real_conf;
+        ofs.close();
+    }
+    else
+    {
+        std :: cerr << "Описание процесса не загружено!" << std :: endl;
+    }
 }
